@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يومِك</title>
+<meta name="description" content="هدية صغيرة وصلت لك. افتحيها.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF8FC7">
+<meta property="og:title" content="يومِك">
+<meta property="og:description" content="هدية صغيرة وصلت لك. افتحيها.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="يومِك">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&family=Rakkas&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="gate">
+
+<div id="bar" hidden>
+  <button id="back" class="round" aria-label="رجوع للمفاجآت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="sound" class="round" aria-pressed="true" aria-label="الموسيقى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M3 3l18 18"/></svg></button>
+</div>
+
+<main>
+  <!-- البداية -->
+  <section id="gate" class="screen">
+    <h1 id="gateTitle">وصلتك هدية</h1>
+    <button id="gift" aria-label="افتحي الهدية">
+      <svg viewBox="0 0 260 270" aria-hidden="true">
+        <g id="giftBody">
+          <path fill="#DE2370" d="M36 122 226 118 220 252 42 256Z"/>
+          <path fill="#B70C5A" d="M36 122 226 118 225 136 37 140Z"/>
+          <path fill="#FFCF03" d="M113 120 149 119 147 254 115 255Z"/>
+        </g>
+        <g id="giftLid">
+          <path fill="#C9273C" d="M22 80 238 74 240 122 24 127Z"/>
+          <path fill="#FFCF03" d="M112 77 150 76 151 124 112 125Z"/>
+          <path fill="#FFCF03" d="M128 80C94 82 54 62 62 34 70 8 118 34 128 80Z"/>
+          <path fill="#FFCF03" d="M132 80C142 32 190 4 200 32 208 60 168 80 132 80Z"/>
+          <path fill="#F27521" d="M122 74C104 70 78 60 82 46 88 34 112 50 122 74ZM140 72C150 48 174 32 180 46 184 58 160 70 140 72Z"/>
+          <path fill="#F27521" d="M112 64 148 60 152 86 114 90Z"/>
+        </g>
+      </svg>
+    </button>
+    <p id="gateHint" aria-live="polite">اضغطي عليها ثلاث مرات</p>
+  </section>
+
+  <!-- التهنئة -->
+  <section id="cake" class="screen" hidden>
+    <h1>كل عام وإنتِ <span>بألف خير</span></h1>
+    <p class="who" id="who"></p>
+    <svg id="cakeArt" viewBox="0 0 340 300" role="group" aria-label="كيكة بخمس شمعات">
+      <ellipse cx="170" cy="280" rx="164" ry="17" fill="#1565A8"/>
+      <path fill="#C9273C" d="M36 196 304 192 298 280 42 282Z"/>
+      <path fill="#FF8FC7" d="M32 190 308 186 306 214C296 232 284 230 278 216 268 208 262 238 248 238 236 238 238 212 226 212 214 212 216 228 202 228 188 228 192 210 178 210 164 210 168 242 152 242 138 242 142 212 128 212 116 212 116 230 102 230 90 230 92 212 80 212 68 212 68 234 54 232 42 230 34 214 32 190Z"/>
+      <path fill="#FFCF03" d="M66 118 276 115 272 192 70 194Z"/>
+      <path fill="#FDECE5" d="M62 112 280 109 277 130C268 146 258 142 252 130 242 124 238 148 226 148 214 148 216 130 204 130 192 130 194 142 180 142 166 142 168 128 156 128 144 128 144 150 130 150 118 150 118 130 106 130 94 130 96 142 84 142 70 142 64 128 62 112Z"/>
+      <g fill="#ED417D"><circle cx="98" cy="170" r="8"/><circle cx="146" cy="173" r="8"/><circle cx="196" cy="170" r="8"/><circle cx="244" cy="172" r="8"/></g>
+      <g fill="#FFCF03"><path d="M74 246l5 9 10-1-7 8 4 10-10-4-8 6 1-10-9-6 10-2zM180 248l5 9 10-1-7 8 4 10-10-4-8 6 1-10-9-6 10-2zM270 246l5 9 10-1-7 8 4 10-10-4-8 6 1-10-9-6 10-2z"/></g>
+      <g id="candles"></g>
+    </svg>
+    <p id="cakeHint" class="say" aria-live="polite">تمني أمنية، وبعدها طفي الشمع</p>
+    <div class="row" id="cakeActions">
+      <button id="blow" class="btn red">انفخي على الجوال</button>
+      <p class="small">أو اضغطي على كل شمعة</p>
+    </div>
+    <div class="row" id="cakeDone" hidden>
+      <button id="toHome" class="btn red">شوفي مفاجآتك</button>
+      <button id="relight" class="link">ولعي الشمع من جديد</button>
+    </div>
+  </section>
+
+  <!-- المفاجآت -->
+  <section id="home" class="screen" hidden>
+    <header><h1>مفاجآت يومك</h1><p id="progress"></p><div id="stars" aria-hidden="true"></div></header>
+    <nav class="tiles" aria-label="المفاجآت">
+      <button class="tile t-bal" data-go="balloons"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M34 62q6 12-2 26M84 54q-6 16 2 34" fill="none" stroke="#FDECE5" stroke-width="3"/><path fill="#ED417D" d="M34 6C52 6 60 20 58 36 56 52 44 62 34 62 22 62 10 50 10 34 10 18 20 6 34 6Z"/><path fill="#FFCF03" d="M84 0C102 0 110 14 108 30 106 46 94 56 84 56 72 56 60 44 60 28 60 12 70 0 84 0Z"/></svg><b>فرقعي البالونات</b></button>
+      <button class="tile t-flo" data-go="flower"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#FF8FC7"><ellipse cx="50" cy="22" rx="14" ry="22"/><ellipse cx="50" cy="22" rx="14" ry="22" transform="rotate(60 50 50)"/><ellipse cx="50" cy="22" rx="14" ry="22" transform="rotate(120 50 50)"/><ellipse cx="50" cy="22" rx="14" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="22" rx="14" ry="22" transform="rotate(240 50 50)"/><ellipse cx="50" cy="22" rx="14" ry="22" transform="rotate(300 50 50)"/></g><ellipse cx="50" cy="50" rx="15" ry="12" fill="#FFCF03"/></svg><b>وردة الأسباب</b></button>
+      <button class="tile t-cou" data-go="coupons"><svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#FFCF03" d="M8 16 108 8 111 32C102 34 102 48 113 50L115 70 12 76 10 54C20 52 20 38 9 36Z"/><path fill="#C9273C" d="M62 62C40 48 42 28 54 28 60 28 62 34 63 36 65 32 70 26 76 28 88 32 82 50 62 62Z"/></svg><b>اكشطي واربحي</b></button>
+      <button class="tile t-moo" data-go="mood"><span class="face" data-face="happy"></span><b>كيف جوك؟</b></button>
+      <button class="tile t-cak" data-go="cake"><b>الكيكة</b><svg viewBox="0 0 90 60" aria-hidden="true"><path fill="#C9273C" d="M8 28 82 26 80 56 10 57Z"/><path fill="#FDECE5" d="M6 24 84 22 83 34C78 42 72 40 70 34 64 32 62 44 56 42 50 40 52 34 46 34 40 34 42 44 34 44 28 44 30 34 24 34 18 34 18 40 12 40 8 38 6 32 6 24Z"/><path fill="#1565A8" d="M42 8h7v15h-7z"/><path fill="#F27521" d="M45 0q6 6 0 9-6-3 0-9z"/></svg></button>
+      <button class="tile t-let" data-go="letter" id="letterTile"><b>الرسالة الأخيرة</b><small id="letterState"></small></button>
+    </nav>
+    <button id="install" class="link" hidden>ثبتي التطبيق على جوالك</button>
+  </section>
+
+  <!-- البالونات -->
+  <section id="balloons" class="screen" hidden>
+    <h1>كل بالون فيه كلمة</h1>
+    <p class="say" id="balSay" aria-live="polite">فرقعيها كلها وتطلع لك الجملة</p>
+    <div id="balField"></div>
+    <button class="link again" id="balAgain" hidden>انفخيها من جديد</button>
+  </section>
+
+  <!-- الوردة -->
+  <section id="flower" class="screen" hidden>
+    <h1>أحبك…</h1>
+    <p class="say" id="floSay" aria-live="polite">اسحبي بتلة وشوفي ليش</p>
+    <div id="floField"><i class="stem"></i><div id="petals"></div><div id="floCore"><span class="face" data-face="happy"></span></div></div>
+    <button class="link again" id="floAgain" hidden>خليها تزهر من جديد</button>
+  </section>
+
+  <!-- الكوبونات -->
+  <section id="coupons" class="screen" hidden>
+    <h1>ثلاث كوبونات لك</h1>
+    <p class="say" id="couSay" aria-live="polite">اكشطي بإصبعك وصوري الشاشة إذا جا وقتها</p>
+    <div id="couField"></div>
+    <button class="link again" id="couAll">اكشفيها بدون كشط</button>
+  </section>
+
+  <!-- الجو -->
+  <section id="mood" class="screen" hidden>
+    <h1>كيف جوك الحين؟</h1>
+    <p class="say">اختاري، وخلي الباقي علي</p>
+    <div class="moods">
+      <button data-mood="party"><span class="face" data-face="happy"></span>مبسوطة</button>
+      <button data-mood="breathe"><span class="face" data-face="tired"></span>تعبانة</button>
+      <button data-mood="hug"><span class="face" data-face="sad"></span>زعلانة</button>
+      <button data-mood="chase"><span class="face" data-face="bored"></span>طفشانة</button>
+    </div>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <h1 id="playTitle"></h1>
+    <p class="say" id="playSay" aria-live="polite"></p>
+    <div id="playField"></div>
+    <button class="link again" id="playAgain" hidden>مرة ثانية</button>
+  </section>
+
+  <!-- الرسالة -->
+  <section id="letter" class="screen" hidden>
+    <article id="paper"></article>
+    <button class="btn red" id="letterParty">خلينا نحتفل</button>
+  </section>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+
+<dialog id="how">
+  <h2>خليه على شاشتك</h2>
+  <ol id="howSteps"></ol>
+  <form method="dialog"><button class="btn red">تمام</button></form>
+</dialog>
+
+<audio id="music" loop preload="auto"></audio>
+<script src="config.js"></script>
+<script src="music.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
