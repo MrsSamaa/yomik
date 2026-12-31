@@ -126,6 +126,7 @@ $("#home").addEventListener("click", e => {
 });
 
 /* ---------- الهدية ---------- */
+if (C.gate) $("#gateTitle").textContent = C.gate;
 let taps = 0;
 $("#gift").onclick = () => {
   if (taps > 2) return;
